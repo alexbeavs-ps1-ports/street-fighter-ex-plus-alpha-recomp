@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Street Fighter EX Plus Alpha",
+    "id": "SLUS-00548",
+    "boot_exe": "SLUS_005.48"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Street Fighter EX Plus Alpha (USA).cue",
+    "bin_name": "Street Fighter EX Plus Alpha (USA).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 528049872,
+      "md5": "2a57b43b0b2f3f094ce203d32e910e2a",
+      "sha1": "4a25dab2bdc11372ab8496c807c28d49a476137d",
+      "crc32": "c7f78b70"
+    },
+    "disc_fp": "f48895bdbba364c4839bddf2bb9291fe42ec7dee020294a040f665b94995d1e5"
+  },
+  "exe": {
+    "load_address": "0x80101000",
+    "entry_pc": "0x80101008",
+    "text_size": "0x000BF000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1121,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK — Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

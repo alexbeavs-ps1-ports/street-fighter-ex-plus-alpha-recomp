@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Street Fighter EX Plus Alpha"
+id = "SLUS-00548"
+players = 1
+exe = "disc/SLUS_005.48"
+disc = "disc/Street Fighter EX Plus Alpha (USA).cue"
+discs = ["disc/Street Fighter EX Plus Alpha (USA).cue"]
+disc_serials = ["SLUS-00548"]
+load_address = "0x80101000"
+entry_pc = "0x80101008"
+text_size = "0x000BF000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Street Fighter EX Plus Alpha (USA).bin"
+cue_name = "Street Fighter EX Plus Alpha (USA).cue"
+boot_exe = "SLUS_005.48"
+known_sizes = [528049872]
+known_md5 = [
+  "2a57b43b0b2f3f094ce203d32e910e2a",
+]
+known_sha1 = [
+  "4a25dab2bdc11372ab8496c807c28d49a476137d",
+]
+known_crc32 = [
+  "c7f78b70",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Street Fighter EX Plus Alpha Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "f48895bdbba364c4839bddf2bb9291fe42ec7dee020294a040f665b94995d1e5"
